@@ -1,1 +1,20 @@
-{"name":"crosswalk-safety-score","version":"0.1.0","description":"Score intersection safety from crosswalk, traffic-light and pedestrian detections.","type":"module","main":"src/index.js","exports":{".":"./src/index.js"},"scripts":{"test":"node --test"},"license":"MIT","keywords":["crosswalk","traffic-safety","computer-vision","taiwan"]}
+{
+  "name": "crosswalk-safety-score",
+  "version": "0.2.0",
+  "description": "Score intersection safety from crosswalk, traffic-light and pedestrian detections, with custom weights, batch scoring and history trends.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "keywords": [
+    "crosswalk",
+    "traffic-safety",
+    "computer-vision",
+    "taiwan"
+  ]
+}

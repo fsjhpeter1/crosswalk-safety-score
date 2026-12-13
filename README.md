@@ -49,3 +49,34 @@ npm test
 ## License
 
 MIT
+
+## More features (v0.2.0)
+
+```js
+import { scoreIntersection, batchScore, historyTrend, explainRisk } from 'crosswalk-safety-score';
+
+// Custom weights / confidence threshold (partial override, score clamped 0–100)
+scoreIntersection(detections, { weights: { crosswalk: 50, trafficLight: 30 }, minConfidence: 0.5 });
+// result also includes breakdown, weights and risk { grade, level, label, description }
+
+// Batch scoring (arrays, or named items)
+batchScore([
+  [{ label: 'crosswalk' }, { label: 'traffic light' }],
+  { id: 'school-gate', detections: [{ label: 'person' }] },
+]);
+
+// History trend: average / min / max / delta / slope / direction
+historyTrend([50, 60, 70, 80]);
+// { count: 4, average: 65, delta: 30, slope: 10, direction: 'improving', label: '改善中', … }
+
+explainRisk(90); // { grade: 'A', level: 'low', label: '低風險', description: '…' }
+```
+
+Risk levels: A ≥85 低風險 · B ≥70 中低風險 · C ≥50 中高風險 · D <50 高風險.
+
+### CLI example
+
+```bash
+node examples/cli.mjs crosswalk traffic-light person car:0.9
+node examples/cli.mjs crosswalk traffic-light --json
+```
